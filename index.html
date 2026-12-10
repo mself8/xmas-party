@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연희동 안준호 사저 크리스마스 파티</title>
+<meta name="claude:search" content="3D 게임 화면 모양의 크리스마스 파티 초대 장면이다. 30초 영상으로 보거나, 키보드나 터치 조이스틱으로 캐릭터를 직접 움직여 눈 내린 동네 골목과 바깥 계단을 올라 파티 방까지 갈 수 있다. 캐럴이 흐르고, 금색 아르데코 장식의 초대장으로 끝난다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./xmas/film.css">
+</head>
+<body>
+<div id="stage">
+<canvas id="scene"></canvas>
+<div id="labels"></div>
+
+<div id="hud">
+  <div id="topright">
+    <div id="clock" class="deco"><b id="c-time" class="gold-text">22:58</b><span id="c-date">12월 24일 (목)</span></div>
+    <div id="minimap-wrap"><canvas id="minimap" width="360" height="360"></canvas></div>
+  </div>
+  <div id="hud-left">
+    <div id="quest" class="deco"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <div class="q-head">QUEST</div>
+      <div id="q-title">준호네 사저 크리스마스 파티</div>
+      <div id="q-desc">낙원교회 앞에서 오르막을 올라 안준호 사저로</div>
+      <div id="q-dist"></div>
+    </div>
+  </div>
+  <div id="where"></div>
+  <div id="prompt" class="deco hidden"><kbd>F</kbd><span id="prompt-t">준호네 사저 들어가기</span></div>
+  <div id="toasts"></div>
+  <div id="say"></div>
+  <div id="help" class="deco"></div>
+  <div id="hotkeys"><span><kbd>WASD</kbd>이동</span><span><kbd>Shift</kbd>달리기</span><span><kbd>Space</kbd>점프</span><span><kbd>F</kbd>상호작용</span><span><kbd>G</kbd>길 자동 따라가기</span><span><kbd>마우스</kbd>방향 (화면 클릭, <kbd>Esc</kbd>로 풀기)</span><span><kbd>Alt</kbd>둘러보기</span><span><kbd>우클릭</kbd>당겨 보기</span><span><kbd>휠</kbd>확대</span><span><kbd>Q</kbd>퀘스트 보기</span><span><kbd>M</kbd>지도</span></div>
+  <div id="qlist" class="deco hidden"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="q-head">QUEST</div><ol></ol><small><kbd>Q</kbd> 로 닫기</small></div>
+</div>
+<div id="aim" class="off"></div>
+
+<div id="fx-fade"></div>
+<div id="intro" class="hidden"></div>
+<div id="endcard" class="hidden"></div>
+<div id="player" class="hidden">
+  <button id="play" class="hidden"><span class="tri"></span><b>영상 보기</b></button>
+  <button id="play-game" class="deco"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><b>게임 시작</b><small>낙원교회 앞에서 준호네 사저까지</small></button>
+  <small class="snd">소리를 켜 주세요</small>
+</div>
+</div>
+<div id="touch" class="hidden"><div id="stick"><i></i></div><div id="tbtns"><button id="t-act">F</button><button id="t-jump">⤒</button><button id="t-run">달리기</button></div></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
