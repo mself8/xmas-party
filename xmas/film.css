@@ -184,3 +184,14 @@ body.game #qlist:not(.hidden) { display: block; position: absolute; left: 50%; t
 #qlist small { display: block; margin-top: 8px; font: 500 11px/1 var(--sans); color: rgba(251,242,220,.6); text-align: right; }
 body.game #minimap-wrap.big { position: fixed; left: 50%; top: 50%; width: 420px; height: 420px; transform: translate(-50%, -50%); z-index: 4; }
 body.game #minimap-wrap.big #minimap { width: 410px; height: 410px; }
+
+/* 썰매 장면 (준호 초대장과 같은 흐름: 제목 → 썰매가 날아감 → 게임) */
+#flight { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+#flight[hidden] { display: none !important; }
+#flight .flight-moon { position: absolute; right: 10%; top: 16%; width: clamp(56px, 11vw, 112px); aspect-ratio: 1; border-radius: 50%; background: #ffe9a8; box-shadow: 0 0 65px #fff2b553; }
+#fly-sleigh { position: absolute; width: min(75vw, 630px); left: 0; top: 50%; transform: translate(-110%, -50%); }
+#fly-sleigh svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 12px 18px #0008); font-family: var(--serif); }
+#fly-sleigh .bob { animation: sl-bob 2.4s ease-in-out infinite !important; }
+#fly-sleigh.flying { animation: sleigh-flight 3.2s cubic-bezier(.32,.14,.62,.87) forwards !important; }
+@keyframes sl-bob { 50% { transform: translateY(-9px) rotate(-1deg); } }
+@keyframes sleigh-flight { 0% { left: 0; transform: translate(-110%, -18%) rotate(-4deg); } 50% { left: 50%; transform: translate(-50%, -55%) rotate(-4deg); } 100% { left: 100%; transform: translate(12%, -98%) rotate(-6deg); } }
